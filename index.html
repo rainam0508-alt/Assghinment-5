@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    }
+
+    .container {
+      width: 350px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid gray;
+    }
+
+    input:focus, select:focus {
+      border-color: blue;
+      outline: none;
+    }
+
+    .radio-group, .checkbox-group {
+      margin-top: 5px;
+    }
+
+    .radio-group input,
+    .checkbox-group input {
+      margin-right: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkblue;
+    }
+
+    span {
+      color: red;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Student Registration</h2>
+
+  <form id="myForm" onsubmit="return validateForm()">
+
+    <!-- Name -->
+    <label>Name:</label>
+    <input type="text" id="name">
+    <span id="nameError"></span>
+
+    <!-- Email -->
+    <label>Email:</label>
+    <input type="text" id="email">
+    <span id="emailError"></span>
+
+    <!-- Password -->
+    <label>Password:</label>
+    <input type="password" id="password">
+    <span id="passError"></span>
+
+    <!-- City -->
+    <label>City:</label>
+    <select id="city">
+      <option value="">Select City</option>
+      <option>Rawalpindi</option>
+      <option>Islamabad</option>
+      <option>Lahore</option>
+    </select>
+    <span id="cityError"></span>
+
+    <!-- Gender -->
+    <label>Gender:</label>
+    <div class="radio-group">
+      <input type="radio" name="gender" value="male"> Male
+      <input type="radio" name="gender" value="female"> Female
+      <input type="radio" name="gender" value="other"> Other
+    </div>
+    <span id="genderError"></span>
+
+    <!-- Hobbies -->
+    <label>Hobbies:</label>
+    <div class="checkbox-group">
+      <input type="checkbox" name="hobby"> Reading
+      <input type="checkbox" name="hobby"> Sports
+      <input type="checkbox" name="hobby"> Music
+    </div>
+    <span id="hobbyError"></span>
+
+    <!-- Button -->
+    <button type="submit">Submit</button>
+
+  </form>
+</div>
+
+<script>
+
+function validateForm() {
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let city = document.getElementById("city").value;
+
+  let gender = document.getElementsByName("gender");
+  let hobbies = document.getElementsByName("hobby");
+
+  let valid = true;
+
+  // Clear errors
+  document.getElementById("nameError").innerHTML = "";
+  document.getElementById("emailError").innerHTML = "";
+  document.getElementById("passError").innerHTML = "";
+  document.getElementById("cityError").innerHTML = "";
+  document.getElementById("genderError").innerHTML = "";
+  document.getElementById("hobbyError").innerHTML = "";
+
+  // Name validation
+  if (name === "") {
+    document.getElementById("nameError").innerHTML = "Name is required";
+    valid = false;
+  }
+
+  // Email validation
+  if (email === "") {
+    document.getElementById("emailError").innerHTML = "Email is required";
+    valid = false;
+  } else if (!email.includes("@")) {
+    document.getElementById("emailError").innerHTML = "Email must contain @";
+    valid = false;
+  }
+
+  // Password validation
+  if (password === "") {
+    document.getElementById("passError").innerHTML = "Password is required";
+    valid = false;
+  } else if (password.length < 6) {
+    document.getElementById("passError").innerHTML = "Minimum 6 characters required";
+    valid = false;
+  }
+
+  // City validation
+  if (city === "") {
+    document.getElementById("cityError").innerHTML = "Please select a city";
+    valid = false;
+  }
+
+  // Gender validation
+  let genderSelected = false;
+  for (let i = 0; i < gender.length; i++) {
+    if (gender[i].checked) {
+      genderSelected = true;
+      break;
+    }
+  }
+  if (!genderSelected) {
+    document.getElementById("genderError").innerHTML = "Please select gender";
+    valid = false;
+  }
+
+  // Hobbies validation
+  let hobbySelected = false;
+  for (let i = 0; i < hobbies.length; i++) {
+    if (hobbies[i].checked) {
+      hobbySelected = true;
+      break;
+    }
+  }
+  if (!hobbySelected) {
+    document.getElementById("hobbyError").innerHTML = "Select at least one hobby";
+    valid = false;
+  }
+
+  // Final result
+  if (valid) {
+    alert("Form submitted successfully!");
+    return true;
+  } else {
+    return false;
+  }
+}
+
+// Bonus: Clear error on typing
+document.getElementById("name").oninput = () => nameError.innerHTML = "";
+document.getElementById("email").oninput = () => emailError.innerHTML = "";
+document.getElementById("password").oninput = () => passError.innerHTML = "";
+
+</script>
+
+</body>
+</html>
